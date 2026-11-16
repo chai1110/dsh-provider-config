@@ -13,12 +13,11 @@
 
 ## Models included
 
-The template ships these 5 models, **usable as-is — trim as needed**:
+The template ships these 4 models, **usable as-is — trim as needed**:
 
 | Model ID | Display name | Context | Max output | Notes |
 |---|---|---|---|---|
-| **`deepseek-v4-flash`** | DeepSeek V4 Flash | 1M | 64K | ⭐ **Template default.** Previous-gen efficient general model (0731 GA), steadier at peak |
-| `deepseek-flash` | DeepSeek V4.1 Flash | 1M | 64K | New-gen efficient general model; **fallback**, measured heavy 429s at peak |
+| **`deepseek-flash`** | DeepSeek V4.1 Flash | 1M | 64K | ⭐ **Template default.** New-gen efficient general model (V4.1 Flash) |
 | `kimi-k3` | Kimi K3 | 1M | 64K | Kimi's new-gen thinking model |
 | `glm-5.2` | GLM-5.2 | 1M | 128K | Thinking model, larger output ceiling |
 | `sensenova-6.8-flash-lite` | SenseNova 6.8 Flash Lite | 256K | 64K | Lightweight **multimodal** (text + image input); Flash-Lite credits have a bonus-back promo |
@@ -166,7 +165,7 @@ Every config key comes from the official `dsh-llm` / `dsh-llm-pi-ai` schemas, so
 
 - `deepseek-v4-pro` was delisted from the console → removed from the template and the example config (⚠️ the API `/v1/models` still listed that ID, but if the console plan does not include it, it is unusable)
 - `deepseek-flash` added (DeepSeek V4.1 Flash, ctx 1M / maxout 65536, tools + json + reasoning)
-- **Default model** (adjusted 2026-09-27 after testing): **`deepseek-v4-flash`** — head-to-head test: the 4.1 endpoint was rejected 3/3 with instant 429s (the new model is congested, both RPM and TPM exceeded), while V4 Flash succeeded 3/3 in ~2s. `deepseek-flash` (V4.1 Flash) stays in the list as a fallback for when peak traffic eases
+- **Default model**: temporarily switched to `deepseek-v4-flash` on 2026-09-27 due to frequent 429s on 4.1 at peak; **as of 2026-11-16, per the SenseNova notice (effective 2026-11-24) that model is retired and removed from the template and configs — default is now `deepseek-flash` (V4.1 Flash)**
 
 **0.2.1-rc.3 check (2026-10-28) — zero template change**
 
@@ -209,7 +208,7 @@ each file's actual status — judge reliability by the "Status" column:
 
 | File | Status | Notes |
 |---|---|---|
-| `config/sensenova.yaml` | ✅ Up to date | **Single source of truth.** Model catalog updated (removed the delisted `deepseek-v4-pro`, added `deepseek-flash`); default model is `deepseek-v4-flash`. 2026-09-29: the inert `description` field became a comment; `off:` normalised to `off: null` |
+| `config/sensenova.yaml` | ✅ Up to date | **Single source of truth.** Model catalog updated (removed the delisted `deepseek-v4-pro` and `deepseek-v4-flash`, added `deepseek-flash`); default model is `deepseek-flash`. 2026-09-29: the inert `description` field became a comment; `off:` normalised to `off: null` |
 | `tools/dsh-profile-sync.mjs` | ✅ Verified | **Cross-surface sync tool** (zero dependencies): renders the template into each profile's sentinel region; `--check` detects drift, `--dry-run` previews. Measured: after syncing, both profiles' content lines were unchanged line-for-line and the provider objects were deep-equal |
 | `README.md` / `README.en.md` | ✅ Up to date | Includes the `0.2.1-rc.3` / `0.2.0-rc.1` compatibility checks and the cross-surface sync notes |
 | `docs/retry-policy.md` | ➖ Version-independent | Retry mechanics and source-code basis; references no config path or version number, so it **needs no update per version** |

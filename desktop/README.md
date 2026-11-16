@@ -50,8 +50,8 @@ desktop/
 | 段（id） | 作用 |
 |---|---|
 | `ui-settings-general` | `welcomeNoticeVersion` 欢迎提示版本 |
-| `llm-pi-ai` | **SenseNova provider**（**5 个模型**，key 走 `SENSNOVA_API_KEY`）+ `retryPolicy` 15 次重试 + 兼容性修复注释 |
-| `agent-default-model` | 默认模型 → `sensenova/deepseek-v4-flash` |
+| `llm-pi-ai` | **SenseNova provider**（**4 个模型**，key 走 `SENSNOVA_API_KEY`）+ `retryPolicy` 15 次重试 + 兼容性修复注释 |
+| `agent-default-model` | 默认模型 → `sensenova/deepseek-flash` |
 | `ui-theme` | 深色主题 + 14px 字号 |
 | `ui-settings-account` | 账号页设置 |
 | `ui-chat` | 聊天区设置 |

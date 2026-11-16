@@ -13,12 +13,11 @@
 
 ## 配了哪些模型
 
-模板内置以下 5 个模型，**开箱即用，按需删减**：
+模板内置以下 4 个模型，**开箱即用，按需删减**：
 
 | 模型 ID | 显示名 | 上下文 | 最大输出 | 说明 |
 |---|---|---|---|---|
-| **`deepseek-v4-flash`** | DeepSeek V4 Flash | 1M | 64K | ⭐ **本模板默认**。上一代高效通用模型（0731 正式版），高峰期更稳 |
-| `deepseek-flash` | DeepSeek V4.1 Flash | 1M | 64K | 新一代高效通用模型；**备选**，实测高峰期 429 频繁 |
+| **`deepseek-flash`** | DeepSeek V4.1 Flash | 1M | 64K | ⭐ **本模板默认**。新一代高效通用模型（V4.1 Flash） |
 | `kimi-k3` | Kimi K3 | 1M | 64K | Kimi 新一代 thinking 模型 |
 | `glm-5.2` | GLM-5.2 | 1M | 128K | thinking 模型，输出上限更大 |
 | `sensenova-6.8-flash-lite` | SenseNova 6.8 Flash Lite | 256K | 64K | 轻量**多模态**（文本 + 图片输入）；Flash-Lite 专属积分有返赠活动 |
@@ -168,7 +167,7 @@ node tools/dsh-profile-sync.mjs              # 同步写入
 
 - `deepseek-v4-pro` 已从控制台下线 → 模板与示例配置移除（⚠️ API `/v1/models` 当时仍列出该 ID，但控制台计划不含即不可用）
 - 新增 `deepseek-flash`（DeepSeek V4.1 Flash，ctx 1M / maxout 65536，tools + json + reasoning）
-- **默认模型**（2026-09-27 实测后调整）：**`deepseek-v4-flash`** —— 双模型对比实测：4.1 端点 3/3 全部 429 秒拒（新模型全网拥挤，RPM/TPM 双超），V4 Flash 3/3 成功约 2 秒。`deepseek-flash`（V4.1 Flash）保留在清单作备选，高峰过后可切换
+- **默认模型**：2026-09-27 曾因 4.1 高峰期 429 频繁临时切到 `deepseek-v4-flash`；**2026-11-16 起按商汤公告（2026-11-24 生效）该模型已下线，模板与配置中一并移除，默认统一为 `deepseek-flash`（V4.1 Flash）**
 
 **0.2.1-rc.3 核对（2026-10-28）—— 模板零改动**
 
@@ -218,7 +217,7 @@ node tools/dsh-profile-sync.mjs              # 同步写入
 
 | 文件 | 状态 | 说明 |
 |---|---|---|
-| `config/sensenova.yaml` | ✅ 已同步 | **唯一数据源**。模型目录已更新（移除下线的 `deepseek-v4-pro`、新增 `deepseek-flash`）；默认模型 `deepseek-v4-flash`。2026-09-29：惰性字段 `description` 改为注释、`off:` 统一为 `off: null` |
+| `config/sensenova.yaml` | ✅ 已同步 | **唯一数据源**。模型目录已更新（移除下线的 `deepseek-v4-pro` 与 `deepseek-v4-flash`、新增 `deepseek-flash`）；默认模型 `deepseek-flash`。2026-09-29：惰性字段 `description` 改为注释、`off:` 统一为 `off: null` |
 | `tools/dsh-profile-sync.mjs` | ✅ 已实测 | **多面同步工具**（零依赖）：把上面的模板渲染进各 profile 的哨兵区间；`--check` 检测漂移、`--dry-run` 预览。实测同步后两个 profile 的内容行逐行未变、provider 对象深相等 |
 | `README.md` / `README.en.md` | ✅ 已同步 | 含 `0.2.1-rc.3` / `0.2.0-rc.1` 兼容性核对记录 + 多面同步说明 |
 | `docs/retry-policy.md` | ➖ 版本无关 | 重试机制原理与源码依据，不涉及配置路径或版本号，**无需随版本更新** |

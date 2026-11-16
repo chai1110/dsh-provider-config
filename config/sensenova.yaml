@@ -24,7 +24,7 @@ sensenova:
 
   # ── reasoning_content / developer role 修复（provider 级）──────────────────
   # DSH 的 pi-ai 适配器把 SenseNova 网关（token.sensenova.cn）当作"标准 OpenAI
-  # 端点"，两项默认行为会在网关上的 thinking 模型（deepseek-v4-flash、glm-5.2）
+  # 端点"，两项默认行为会在网关上的 thinking 模型（deepseek-flash、glm-5.2）
   # 上触发 400001 错误：
   #
   #   1. requiresReasoningContentOnAssistantMessages 默认 false —— pi-ai 仅对
@@ -88,18 +88,8 @@ sensenova:
       name: DeepSeek V4.1 Flash (SenseNova)
       contextWindow: 1048576
       maxTokens: 65536
-      # 新一代高效通用模型（V4.1 Flash），1M 上下文，工具调用。**备选**：实测高峰期 429 频繁，
-      # 默认已切回 V4 Flash（见下）；高峰过后可切回本模型。同样声明 reasoningEfforts（原因见上）。
-      reasoningEfforts:
-        off: null
-        low: low
-        medium: medium
-        high: high
-    - id: deepseek-v4-flash
-      name: DeepSeek V4 Flash (SenseNova)
-      contextWindow: 1048576
-      maxTokens: 65536
-      # 上一代高效通用模型（0731 正式版），仍可用；**本模板默认模型**（V4.1 Flash 高峰期 429 频繁时更稳）。
+      # 新一代高效通用模型（V4.1 Flash），1M 上下文，工具调用。**当前默认模型**
+      # （旧 deepseek-v4-flash 将于 2026-11-24 下线，已从清单移除）。同样声明 reasoningEfforts（原因见上）。
       reasoningEfforts:
         off: null
         low: low

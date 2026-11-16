@@ -53,8 +53,8 @@ Contents:
 | Section (`id`) | Purpose |
 |---|---|
 | `ui-settings-general` | `welcomeNoticeVersion` |
-| `llm-pi-ai` | **SenseNova provider** (**5 models**, key from `SENSNOVA_API_KEY`) + `retryPolicy` 15 retries + compatibility-fix comments |
-| `agent-default-model` | default model → `sensenova/deepseek-v4-flash` |
+| `llm-pi-ai` | **SenseNova provider** (**4 models**, key from `SENSNOVA_API_KEY`) + `retryPolicy` 15 retries + compatibility-fix comments |
+| `agent-default-model` | default model → `sensenova/deepseek-flash` |
 | `ui-theme` | dark theme + 14px font size |
 | `ui-settings-account` | account page |
 | `ui-chat` | chat area |
